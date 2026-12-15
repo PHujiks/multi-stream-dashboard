@@ -1,0 +1,9 @@
+node_modules/
+config.json
+data/
+dist/
+windows-app/dashboard/
+*.exe
+*.zip
+setup.part*
+.DS_Store

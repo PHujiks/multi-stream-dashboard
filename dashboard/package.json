@@ -1,0 +1,14 @@
+{
+  "name": "multistream-dashboard",
+  "version": "1.0.0",
+  "description": "One-screen live dashboard for YouTube, Twitch, Kick and TikTok streams",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "tiktok-live-connector": "^2.6.0"
+  }
+}

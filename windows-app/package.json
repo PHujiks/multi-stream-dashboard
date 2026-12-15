@@ -1,0 +1,54 @@
+{
+  "name": "streamdeck-dashboard-desktop",
+  "productName": "Multi-Stream Dashboard",
+  "version": "1.0.1",
+  "description": "Live stats for Twitch, YouTube, Kick and TikTok streams in one window",
+  "main": "main.js",
+  "author": "Multi-Stream Dashboard",
+  "license": "UNLICENSED",
+  "scripts": {
+    "sync": "node scripts/sync-dashboard.js",
+    "start": "npm run sync && electron .",
+    "dist:win": "npm run pack:win && makensis -V2 -DVERSION=$npm_package_version build/installer.nsi",
+    "pack:win": "npm run sync && electron-builder --win dir portable --x64",
+    "dist:win:onwindows": "npm run sync && electron-builder --win nsis portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "app.multistream.dashboard",
+    "productName": "Multi-Stream Dashboard",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "icon.png",
+      "dashboard/**/*",
+      "!dashboard/**/*.md",
+      "!dashboard/screenshots/**",
+      "!dashboard/*.bat"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.ico",
+      "artifactName": "MultiStreamDashboard-${version}-${arch}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Multi-Stream Dashboard",
+      "artifactName": "MultiStreamDashboard-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "MultiStreamDashboard-Portable-${version}.${ext}"
+    }
+  }
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multi-Stream Dashboard</title>
+  <link rel="icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <!-- ============ PAGE 1: ADD CHANNELS ============ -->
+  <main id="page-setup" class="page">
+    <header class="topbar">
+      <div class="brand"><img src="icon.svg" alt="" /><span>Multi-Stream Dashboard</span></div>
+      <button class="ghost-btn" data-open-settings>
+        <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+        API keys
+      </button>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">Step 1 of 2</p>
+      <h1>Where are you live today?</h1>
+      <p class="sub">Paste your channel links for any or all platforms. No login needed. We'll find the live video on each channel automatically.</p>
+    </section>
+
+    <section id="platform-grid" class="platform-grid"></section>
+
+    <div class="setup-footer">
+      <p id="setup-msg" class="setup-msg"></p>
+      <div class="setup-actions">
+        <button id="btn-demo" class="ghost-btn">Preview with demo data</button>
+        <button id="btn-continue" class="primary-btn">
+          <span>Show my live streams</span>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ PAGE 2: LIVE DASHBOARD ============ -->
+  <main id="page-dash" class="page hidden">
+    <header class="topbar">
+      <div class="brand"><img src="icon.svg" alt="" /><span>Multi-Stream Dashboard</span></div>
+      <div class="topbar-actions">
+        <button class="ghost-btn" id="btn-edit">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+          Edit channels
+        </button>
+        <button class="ghost-btn" data-open-settings>API keys</button>
+      </div>
+    </header>
+
+    <section class="summary">
+      <div class="balance-card">
+        <div class="balance-top">
+          <span class="eyebrow light">Total live viewers</span>
+          <span id="live-count" class="pill pill-live"><i></i>0 live</span>
+        </div>
+        <div id="total-viewers" class="balance-num">0</div>
+        <div class="balance-split" id="split-bar"></div>
+        <div class="balance-legend" id="split-legend"></div>
+      </div>
+      <div class="mini-cards">
+        <div class="mini-card"><span class="mini-label">Total followers &amp; subs</span><span id="total-followers" class="mini-num">0</span></div>
+        <div class="mini-card"><span class="mini-label">Total likes</span><span id="total-likes" class="mini-num">0</span></div>
+        <button id="btn-refresh-all" class="refresh-all">
+          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span>Refresh all</span>
+          <small id="updated-at">Syncing…</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="list-head">
+      <h2>Your live streams</h2>
+      <label class="auto-toggle"><input type="checkbox" id="auto-refresh" checked /> <span>Auto-update every <b id="auto-interval">10</b>s</span></label>
+    </section>
+
+    <section id="stream-list" class="stream-list"></section>
+  </main>
+
+  <!-- ============ SETTINGS (API KEYS) ============ -->
+  <div id="settings" class="sheet-backdrop hidden">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="sheet-head">
+        <h3 id="settings-title">API keys</h3>
+        <button class="icon-btn" data-close-settings aria-label="Close">✕</button>
+      </div>
+      <p class="sheet-sub">Keys are free and are saved only on this computer. Leave a field empty to keep the saved key.</p>
+      <form id="settings-form" autocomplete="off">
+        <fieldset>
+          <legend><span class="plat-dot yt"></span>YouTube <em>required for YouTube</em></legend>
+          <label>Data API key <input name="youtubeApiKey" type="password" /></label>
+          <a class="help" href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">How: Google Cloud Console → enable "YouTube Data API v3" → Credentials → Create API key</a>
+        </fieldset>
+        <fieldset>
+          <legend><span class="plat-dot tw"></span>Twitch <em>required for Twitch</em></legend>
+          <label>Client ID <input name="twitchClientId" type="password" /></label>
+          <label>Client Secret <input name="twitchClientSecret" type="password" /></label>
+          <a class="help" href="https://dev.twitch.tv/console/apps" target="_blank" rel="noopener">How: dev.twitch.tv → Register your application (redirect URL http://localhost) → copy ID and secret</a>
+        </fieldset>
+        <fieldset>
+          <legend><span class="plat-dot kk"></span>Kick <em>recommended</em></legend>
+          <label>Client ID <input name="kickClientId" type="password" /></label>
+          <label>Client Secret <input name="kickClientSecret" type="password" /></label>
+          <a class="help" href="https://kick.com/settings/developer" target="_blank" rel="noopener">How: kick.com → Settings → Developer → Create app → copy ID and secret</a>
+        </fieldset>
+        <fieldset>
+          <legend><span class="plat-dot tt"></span>TikTok <em>optional</em></legend>
+          <label>Euler Stream sign key <input name="tiktokSignApiKey" type="password" /></label>
+          <a class="help" href="https://www.eulerstream.com" target="_blank" rel="noopener">TikTok has no official live API. Works without a key; a free Euler Stream key avoids rate limits.</a>
+        </fieldset>
+        <div class="sheet-actions">
+          <span id="settings-msg"></span>
+          <button type="submit" class="primary-btn small">Save keys</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
